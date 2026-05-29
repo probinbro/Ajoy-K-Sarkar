@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Ajoy K Sarkar</title>
+  <meta name="description" content="Explore the full photography and filmmaking gallery of Ajoy K Sarkar. Filterable categories including Travel, Nature, Portrait Photography, and Cinema.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { light: '#F5E6C4', DEFAULT: '#D4AF37', dark: '#AA7C11', champagne: '#C5A880' },
+            black: '#000000', darkgray: '#080808', cardgray: '#121212',
+            bordergray: 'rgba(212, 175, 55, 0.15)'
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Playfair Display', 'serif'],
+            sans: ['Montserrat', 'Inter', 'sans-serif']
+          },
+          letterSpacing: { widest: '.25em', ultra: '.4em' }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #AA7C11; }
+
+    .custom-cursor-dot {
+      width: 8px; height: 8px; background-color: #D4AF37; border-radius: 50%;
+      position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 9999;
+      transition: width 0.3s, height 0.3s, background-color 0.3s, font-size 0.3s;
+    }
+    .custom-cursor-outline {
+      width: 40px; height: 40px; border: 1px solid #D4AF37; border-radius: 50%;
+      position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 9998;
+      transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .custom-cursor-dot, .custom-cursor-outline { display: none; }
+    }
+
+    .reveal-item { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+    .reveal-item.active { opacity: 1; transform: translateY(0); }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: #D4AF37; z-index: 99999; transition: opacity 0.3s; opacity: 0;
+    }
+
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 100000; background: #000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loading-screen.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
+    #loading-screen .loader-text {
+      font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 0.4em;
+      color: #D4AF37; opacity: 0; transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    #loading-screen .loader-text.show { opacity: 1; transform: translateY(0); }
+    #loading-screen .loader-bar-track { width: 200px; height: 1px; background: rgba(212,175,55,0.15); margin-top: 24px; position: relative; }
+    #loading-screen .loader-bar-fill { height: 100%; width: 0%; background: #D4AF37; transition: width 0.1s linear; }
+    #loading-screen .loader-percent { font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em; color: rgba(212,175,55,0.6); margin-top: 12px; }
+
+    #noise-overlay {
+      position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat; background-size: 256px 256px;
+    }
+
+    .footer-outline-text {
+      color: transparent; -webkit-text-stroke: 1px rgba(212,175,55,0.25);
+      font-size: clamp(3rem, 8vw, 7rem); line-height: 1;
+    }
+
+    /* Gallery image VIEW cursor */
+    .gallery-item .cursor-pointer { cursor: none; }
+    .cursor-view-text {
+      position: fixed; pointer-events: none; z-index: 10000;
+      font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.3em;
+      color: #D4AF37; opacity: 0; transition: opacity 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-view-text.show { opacity: 1; }
+
+    /* Enhanced gallery hover */
+    .gallery-item { transition: border-color 0.5s ease; }
+    .gallery-item:hover { border-color: #D4AF37 !important; }
+    .gallery-item .hover-info {
+      transform: translateY(20px); transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+    .gallery-item:hover .hover-info { transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-black text-white font-sans overflow-x-hidden">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-text" id="loader-text">AJOY K SARKAR</div>
+    <div class="loader-bar-track"><div class="loader-bar-fill" id="loader-bar"></div></div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+
+  <div id="scroll-progress"></div>
+  <div id="noise-overlay"></div>
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+  <div class="custom-cursor-outline" id="cursor-outline"></div>
+  <div class="cursor-view-text" id="cursor-view">VIEW</div>
+
+  <!-- Page Transition Overlay -->
+  <div id="page-transition" class="fixed inset-0 bg-black z-[10000] flex items-center justify-center pointer-events-none transition-all duration-700 opacity-0">
+    <div class="text-center">
+      <h2 class="font-serif text-3xl tracking-ultra text-gold mb-2">EXPLORE WORKS</h2>
+      <div class="h-[1px] w-32 bg-gold mx-auto"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent" id="main-header">
+    <div class="container mx-auto px-6 md:px-12 py-6 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-lg md:text-xl tracking-widest text-white hover:text-gold transition-colors duration-300">
+        AJOY K <span class="text-gold">SARKAR</span>
+      </a>
+      <nav class="hidden md:flex space-x-8 lg:space-x-12 text-sm tracking-widest font-medium">
+        <a href="index.html" class="text-white hover:text-gold transition-colors duration-300">HOME</a>
+        <a href="gallery.html" class="text-gold border-b border-gold pb-1 transition-colors duration-300">GALLERY</a>
+        <a href="booking.html" class="text-white hover:text-gold transition-colors duration-300">BOOKING</a>
+        <a href="about.html" class="text-white hover:text-gold transition-colors duration-300">ABOUT</a>
+      </nav>
+      <a href="booking.html" class="magnetic-btn hidden md:inline-block border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-5 py-2.5 tracking-widest uppercase transition-all duration-500 rounded-sm">Book Session</a>
+      <button class="md:hidden text-white focus:outline-none z-50" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+        <div class="w-6 h-[2px] bg-white mb-1.5 transition-all duration-300" id="bar1"></div>
+        <div class="w-6 h-[2px] bg-white mb-1.5 transition-all duration-300" id="bar2"></div>
+        <div class="w-6 h-[2px] bg-white transition-all duration-300" id="bar3"></div>
+      </button>
+    </div>
+    <div class="fixed inset-0 bg-black translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center space-y-8 text-xl tracking-widest font-serif z-40" id="mobile-menu">
+      <a href="index.html" class="text-white hover:text-gold transition-colors">HOME</a>
+      <a href="gallery.html" class="text-gold hover:text-gold transition-colors">GALLERY</a>
+      <a href="booking.html" class="text-white hover:text-gold transition-colors">BOOKING</a>
+      <a href="about.html" class="text-white hover:text-gold transition-colors">ABOUT</a>
+      <a href="booking.html" class="mt-4 border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-6 py-3 tracking-widest uppercase transition-all duration-500">Book Session</a>
+    </div>
+  </header>
+
+  <!-- Title -->
+  <section class="relative pt-36 pb-12 bg-black px-6 md:px-12 text-center">
+    <div class="container mx-auto">
+      <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3 block">Creative Visuals</span>
+      <h1 class="font-serif text-4xl md:text-6xl tracking-widest text-white uppercase mb-4">THE GALLERY</h1>
+      <p class="text-zinc-500 text-xs md:text-sm tracking-widest uppercase max-w-md mx-auto">A comprehensive log of light, shadows, nature, travel, and cinematic storytelling.</p>
+      <div class="h-[1px] w-16 bg-gold mx-auto mt-6"></div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="relative bg-black px-6 pb-10">
+    <div class="container mx-auto max-w-3xl">
+      <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8 text-xs tracking-widest uppercase font-medium border-b border-zinc-900 pb-6">
+        <button class="px-4 py-2 border-b-2 border-gold text-gold transition-all duration-300 filter-btn" data-filter="all">ALL</button>
+        <button class="px-4 py-2 border-b-2 border-transparent text-zinc-400 hover:text-white transition-all duration-300 filter-btn" data-filter="photography">PHOTOGRAPHY</button>
+        <button class="px-4 py-2 border-b-2 border-transparent text-zinc-400 hover:text-white transition-all duration-300 filter-btn" data-filter="film">FILM</button>
+        <button class="px-4 py-2 border-b-2 border-transparent text-zinc-400 hover:text-white transition-all duration-300 filter-btn" data-filter="travel">TRAVEL</button>
+        <button class="px-4 py-2 border-b-2 border-transparent text-zinc-400 hover:text-white transition-all duration-300 filter-btn" data-filter="nature">NATURE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="relative bg-black px-6 md:px-12 pb-24">
+    <div class="container mx-auto">
+      <div id="gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6"></div>
+
+      <div class="text-center mt-16" id="load-more-section">
+        <div id="loader-spinner" class="hidden inline-block mb-4">
+          <svg class="animate-spin h-8 w-8 text-gold" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </div>
+        <button id="load-more-btn" class="magnetic-btn border border-gold text-gold hover:bg-gold hover:text-black font-semibold text-xs tracking-widest uppercase px-8 py-4 transition-all duration-500 rounded-sm">Load More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[20000] bg-black/95 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500 px-4 md:px-12">
+    <div class="absolute inset-0" onclick="closeLightbox()"></div>
+    <button class="absolute top-6 right-6 md:top-10 md:right-10 text-white hover:text-gold text-2xl md:text-3xl z-[20001] transition-colors focus:outline-none" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <button class="absolute left-4 md:left-10 text-white hover:text-gold text-2xl md:text-4xl z-[20001] transition-colors focus:outline-none" onclick="prevImage()"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="relative max-w-5xl max-h-[80vh] w-full flex flex-col items-center justify-center z-10 select-none">
+      <img id="lightbox-img" src="" alt="Lightbox image" class="max-w-full max-h-[70vh] object-contain border border-zinc-900 shadow-2xl transition-opacity duration-300">
+      <div class="mt-4 text-center">
+        <span id="lightbox-category" class="text-gold text-2xs tracking-widest uppercase font-medium"></span>
+        <h4 id="lightbox-title" class="font-serif text-lg tracking-wider text-white uppercase mt-1"></h4>
+      </div>
+    </div>
+    <button class="absolute right-4 md:right-10 text-white hover:text-gold text-2xl md:text-4xl z-[20001] transition-colors focus:outline-none" onclick="nextImage()"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Improved Footer -->
+  <footer class="bg-black text-zinc-500 pt-16 pb-12 px-6 md:px-12 border-t border-zinc-900 text-xs tracking-wider">
+    <div class="container mx-auto">
+      <div class="text-center mb-16 reveal-item">
+        <h2 class="footer-outline-text font-serif tracking-widest uppercase select-none">AJOY K SARKAR</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4">MONKEY FILMS INC.</h4>
+          <p class="leading-relaxed font-light max-w-xs">New York-based production and distribution company.</p>
+          <div class="flex space-x-4 text-lg mt-6">
+            <a href="https://www.imdb.com/name/nm6862363/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="IMDb"><i class="fa-brands fa-imdb"></i></a>
+            <a href="https://kavyar.com/ajoy-k-sarkar" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Kavyar Portfolio"><i class="fa-solid fa-camera-retro"></i></a>
+            <a href="https://www.instagram.com/sarkarajoy/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/ajoy.k.sarkar.1/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/ajoy-sarkar-00b24236/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NAVIGATION</h4>
+          <ul class="space-y-3 uppercase text-2xs">
+            <li><a href="index.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Home</a></li>
+            <li><a href="gallery.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Gallery</a></li>
+            <li><a href="booking.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Booking</a></li>
+            <li><a href="about.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">CONTACT</h4>
+          <p class="leading-relaxed font-light mb-2">New York City, NY</p>
+          <a href="mailto:info@ajoyksarkar.com" class="text-gold hover:underline">info@ajoyksarkar.com</a>
+        </div>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NEWSLETTER</h4>
+          <p class="leading-relaxed font-light mb-4 text-zinc-500">Stay updated on exhibitions and projects.</p>
+          <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓'; this.querySelector('input').value='';" class="flex">
+            <input type="email" placeholder="YOUR EMAIL" required class="bg-transparent border border-zinc-800 focus:border-gold text-white text-2xs tracking-widest px-4 py-3 flex-1 focus:outline-none transition-colors duration-300 uppercase font-light">
+            <button type="submit" class="bg-gold text-black text-2xs tracking-widest px-4 py-3 font-semibold hover:bg-white transition-colors duration-300 uppercase">JOIN</button>
+          </form>
+        </div>
+      </div>
+      <div class="h-[1px] bg-zinc-900 w-full mb-8"></div>
+      <div class="flex flex-col sm:flex-row justify-between items-center text-zinc-600 font-light text-2xs space-y-4 sm:space-y-0">
+        <p>&copy; 2026 Ajoy K Sarkar. All rights reserved.</p>
+        <p>Monkey Films Inc.&nbsp;|&nbsp;Studies at CUNY</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== LOADING SCREEN =====
+    (function() {
+      const loaderText = document.getElementById('loader-text');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderPercent = document.getElementById('loader-percent');
+      const loadingScreen = document.getElementById('loading-screen');
+      let progress = 0;
+      setTimeout(() => loaderText.classList.add('show'), 200);
+      const interval = setInterval(() => {
+        progress += Math.random() * 8 + 2;
+        if (progress >= 100) { progress = 100; clearInterval(interval); loaderBar.style.width = '100%'; loaderPercent.textContent = '100%'; setTimeout(() => loadingScreen.classList.add('hidden-loader'), 500); }
+        loaderBar.style.width = progress + '%';
+        loaderPercent.textContent = Math.floor(progress) + '%';
+      }, 80);
+    })();
+
+    // ===== SCROLL PROGRESS =====
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const p = (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      scrollProgress.style.width = p + '%';
+      scrollProgress.style.opacity = window.pageYOffset > 100 ? '1' : '0';
+    });
+
+    // ===== HEADER =====
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) { header.classList.remove('bg-transparent','border-transparent'); header.classList.add('bg-black/90','backdrop-blur-md','border-bordergray','py-4'); }
+      else { header.classList.add('bg-transparent','border-transparent'); header.classList.remove('bg-black/90','backdrop-blur-md','border-bordergray','py-4'); }
+    });
+
+    // ===== MOBILE MENU =====
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('translate-x-full');
+      document.getElementById('bar1').classList.toggle('rotate-45'); document.getElementById('bar1').classList.toggle('translate-y-2');
+      document.getElementById('bar2').classList.toggle('opacity-0');
+      document.getElementById('bar3').classList.toggle('-rotate-45'); document.getElementById('bar3').classList.toggle('-translate-y-2');
+    });
+
+    // ===== PAGE TRANSITION =====
+    document.addEventListener("DOMContentLoaded", () => {
+      const t = document.getElementById("page-transition");
+      document.querySelectorAll("a").forEach(link => {
+        const href = link.getAttribute("href");
+        if (href && (href.endsWith(".html") || href.startsWith("/") || !href.includes("://"))) {
+          if (href.startsWith("#") || href.startsWith("mailto:")) return;
+          link.addEventListener("click", e => { e.preventDefault(); t.style.pointerEvents="all"; t.style.opacity="1"; setTimeout(() => { window.location.href=href; }, 600); });
+        }
+      });
+    });
+
+    // ===== CUSTOM CURSOR + VIEW TEXT =====
+    const dot = document.getElementById('cursor-dot');
+    const outline = document.getElementById('cursor-outline');
+    const cursorView = document.getElementById('cursor-view');
+
+    document.addEventListener('mousemove', (e) => {
+      dot.style.left = `${e.clientX}px`; dot.style.top = `${e.clientY}px`;
+      outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: 'forwards' });
+      cursorView.style.left = `${e.clientX}px`; cursorView.style.top = `${e.clientY - 30}px`;
+    });
+
+    function setupCursorHovers() {
+      document.querySelectorAll('a, button, [role="button"], input, select, textarea').forEach(el => {
+        el.addEventListener('mouseenter', () => { dot.classList.add('w-[12px]','h-[12px]','bg-white'); dot.classList.remove('bg-gold'); outline.classList.add('w-[60px]','h-[60px]','border-white','bg-gold/10'); outline.classList.remove('border-gold'); });
+        el.addEventListener('mouseleave', () => { dot.classList.remove('w-[12px]','h-[12px]','bg-white'); dot.classList.add('bg-gold'); outline.classList.remove('w-[60px]','h-[60px]','border-white','bg-gold/10'); outline.classList.add('border-gold'); });
+      });
+      // Gallery items get VIEW text
+      document.querySelectorAll('.gallery-item .cursor-pointer').forEach(el => {
+        el.addEventListener('mouseenter', () => { cursorView.classList.add('show'); dot.style.opacity='0'; outline.classList.add('w-[70px]','h-[70px]','border-gold'); });
+        el.addEventListener('mouseleave', () => { cursorView.classList.remove('show'); dot.style.opacity='1'; outline.classList.remove('w-[70px]','h-[70px]'); });
+      });
+    }
+
+    // ===== MAGNETIC BUTTONS =====
+    function setupMagnetic() {
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX-r.left-r.width/2)*0.3}px, ${(e.clientY-r.top-r.height/2)*0.3}px)`; });
+        btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; btn.style.transition = 'transform 0.4s ease'; });
+        btn.addEventListener('mouseenter', () => { btn.style.transition = 'transform 0.15s ease'; });
+      });
+    }
+
+    // ===== GALLERY DATA =====
+    const imagesData = [
+      { src:'Images/1.jpg', title:'Reflections in Transit', category:'travel', label:'Travel' },
+      { src:'Images/2.jpg', title:'Alleyways of Gold', category:'travel', label:'Travel' },
+      { src:'Images/3.jpg', title:'Chiaroscuro Form', category:'travel', label:'Travel' },
+      { src:'Images/4.jpg', title:'Urban Silhouette', category:'travel', label:'Travel' },
+      { src:'Images/5.jpg', title:'The Golden Hour Silent', category:'nature', label:'Nature' },
+      { src:'Images/6.jpg', title:'Shadow Composition', category:'film', label:'Film' },
+      { src:'Images/7.jpg', title:'Verdant Whispers', category:'nature', label:'Nature' },
+      { src:'Images/8.jpg', title:'Mist over Canopy', category:'nature', label:'Nature' },
+      { src:'Images/9.jpg', title:'Symmetry of Leaves', category:'nature', label:'Nature' },
+      { src:'Images/10.jpg', title:'Light Ray Harmony', category:'nature', label:'Nature' },
+      { src:'Images/11.jpg', title:'Autumnal Glow', category:'nature', label:'Nature' },
+      { src:'Images/12.jpg', title:'Dusk on the Ridge', category:'nature', label:'Nature' },
+      { src:'Images/13.jpg', title:'Geometric Solitude', category:'photography', label:'Photography' },
+      { src:'Images/14.jpg', title:'Streets of Manhattan', category:'photography', label:'Photography' },
+      { src:'Images/15.jpg', title:'Contour & Light', category:'photography', label:'Photography' },
+      { src:'Images/16.jpg', title:'Urban Echoes', category:'photography', label:'Photography' },
+      { src:'Images/17.jpg', title:'Faces of the Crowd', category:'photography', label:'Photography' },
+      { src:'Images/18.jpg', title:'Nostalgic Gaze', category:'photography', label:'Photography' },
+      { src:'Images/19.jpg', title:'Cinematic Frame I', category:'film', label:'Film' },
+      { src:'Images/20.jpg', title:'The Long Corridor', category:'film', label:'Film' },
+      { src:'Images/21.jpg', title:'Neon Noir Streets', category:'film', label:'Film' },
+      { src:'Images/22.jpg', title:'Shadow Play Portrait', category:'film', label:'Film' },
+      { src:'Images/23.jpg', title:'Behind the Lens Scene', category:'film', label:'Film' },
+      { src:'Images/24.jpg', title:'Midnight Soliloquy', category:'film', label:'Film' }
+    ];
+
+    const INITIAL_COUNT = 12;
+    let showAll = false;
+    let currentFilter = 'all';
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+      const filtered = currentFilter === 'all' ? imagesData : imagesData.filter(d => d.category === currentFilter);
+      const toShow = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
+
+      toShow.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'break-inside-avoid relative overflow-hidden group border border-zinc-900 bg-darkgray gallery-item';
+        div.setAttribute('data-category', item.category);
+        div.innerHTML = `
+          <div class="overflow-hidden relative h-auto cursor-pointer" onclick="openLightbox(${imagesData.indexOf(item)})">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-5">
+              <div class="hover-info">
+                <span class="text-gold text-2xs tracking-widest uppercase mb-1 block">${item.label}</span>
+                <h3 class="font-serif text-sm tracking-wide text-white">${item.title}</h3>
+              </div>
+            </div>
+          </div>`;
+        grid.appendChild(div);
+        // Staggered entrance
+        setTimeout(() => { div.style.opacity = '1'; gsap.fromTo(div, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }); }, i * 60);
+      });
+
+      // Show/hide load more
+      const btn = document.getElementById('load-more-btn');
+      if (showAll || toShow.length >= filtered.length) btn.classList.add('hidden');
+      else btn.classList.remove('hidden');
+
+      setupCursorHovers();
+    }
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('text-gold','border-gold'); b.classList.add('text-zinc-400','border-transparent'); });
+        btn.classList.add('text-gold','border-gold'); btn.classList.remove('text-zinc-400','border-transparent');
+        currentFilter = btn.getAttribute('data-filter');
+        showAll = false;
+        renderGallery();
+      });
+    });
+
+    // Load More
+    document.getElementById('load-more-btn').addEventListener('click', () => {
+      const spinner = document.getElementById('loader-spinner');
+      document.getElementById('load-more-btn').classList.add('hidden');
+      spinner.classList.remove('hidden');
+      setTimeout(() => { spinner.classList.add('hidden'); showAll = true; renderGallery(); }, 900);
+    });
+
+    // Initial render
+    renderGallery();
+    setupMagnetic();
+
+    // ===== LIGHTBOX =====
+    let activeIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCategory = document.getElementById('lightbox-category');
+
+    function getFilteredIndexes() {
+      if (currentFilter === 'all') return imagesData.map((_, i) => i);
+      return imagesData.map((d, i) => d.category === currentFilter ? i : -1).filter(i => i !== -1);
+    }
+
+    function openLightbox(index) {
+      activeIndex = index;
+      updateLightboxContent();
+      lightbox.classList.remove('pointer-events-none'); lightbox.classList.add('opacity-100');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('opacity-100'); lightbox.classList.add('pointer-events-none');
+      document.body.style.overflow = 'auto';
+    }
+    function updateLightboxContent() {
+      const d = imagesData[activeIndex];
+      lightboxImg.style.opacity = '0';
+      setTimeout(() => { lightboxImg.src = d.src; lightboxTitle.innerText = d.title; lightboxCategory.innerText = d.label; lightboxImg.style.opacity = '1'; }, 150);
+    }
+    function nextImage() {
+      const idxs = getFilteredIndexes(); const pos = idxs.indexOf(activeIndex);
+      activeIndex = idxs[(pos + 1) % idxs.length]; updateLightboxContent();
+    }
+    function prevImage() {
+      const idxs = getFilteredIndexes(); const pos = idxs.indexOf(activeIndex);
+      activeIndex = idxs[(pos - 1 + idxs.length) % idxs.length]; updateLightboxContent();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('pointer-events-none')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') nextImage();
+        if (e.key === 'ArrowLeft') prevImage();
+      }
+    });
+
+    // ===== REVEAL =====
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); obs.unobserve(entry.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-item').forEach(item => revealObserver.observe(item));
+  </script>
+</body>
+</html>

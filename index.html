@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajoy K Sarkar | Photographer & Filmmaker Portfolio</title>
+  <meta name="description"
+    content="Cinematic portfolio of Ajoy K Sarkar, freelance photographer and filmmaker based in New York. Recognized by the Royal Photographic Society (RPS) UK.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { light: '#F5E6C4', DEFAULT: '#D4AF37', dark: '#AA7C11', champagne: '#C5A880' },
+            black: '#000000',
+            darkgray: '#080808',
+            cardgray: '#121212',
+            bordergray: 'rgba(212, 175, 55, 0.15)'
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Playfair Display', 'serif'],
+            sans: ['Montserrat', 'Inter', 'sans-serif']
+          },
+          letterSpacing: { widest: '.25em', ultra: '.4em' }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #AA7C11;
+    }
+
+    .custom-cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #D4AF37;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.3s, height 0.3s, background-color 0.3s;
+    }
+
+    .custom-cursor-outline {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #D4AF37;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9998;
+      transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+
+      .custom-cursor-dot,
+      .custom-cursor-outline {
+        display: none;
+      }
+    }
+
+    .text-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .text-outline:hover {
+      -webkit-text-stroke: 1px #D4AF37;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .reveal-item.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: #D4AF37;
+      z-index: 99999;
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+
+    /* Loading Screen */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #loading-screen.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #loading-screen .loader-text {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      letter-spacing: 0.4em;
+      color: #D4AF37;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #loading-screen .loader-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #loading-screen .loader-bar-track {
+      width: 200px;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.15);
+      margin-top: 24px;
+      position: relative;
+    }
+
+    #loading-screen .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #D4AF37;
+      transition: width 0.1s linear;
+    }
+
+    #loading-screen .loader-percent {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: rgba(212, 175, 55, 0.6);
+      margin-top: 12px;
+    }
+
+    /* Film Grain Noise Overlay */
+    #noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* Horizontal Scroll Section */
+    .horizontal-scroll-container {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: auto;
+    }
+
+    .horizontal-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Footer outline text */
+    .footer-outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(212, 175, 55, 0.25);
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1;
+    }
+
+    /* Hero letter animation */
+    .hero-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(-80px) rotateX(45deg);
+    }
+
+    /* Hero background slide transition */
+    .hero-slide {
+      transition: opacity 1.5s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white font-sans overflow-x-hidden">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-text" id="loader-text">AJOY K SARKAR</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Film Grain Noise Overlay -->
+  <div id="noise-overlay"></div>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+  <div class="custom-cursor-outline" id="cursor-outline"></div>
+
+  <!-- Page Transition Overlay -->
+  <div id="page-transition"
+    class="fixed inset-0 bg-black z-[10000] flex items-center justify-center pointer-events-none transition-all duration-700 opacity-0">
+    <div class="text-center">
+      <h2 class="font-serif text-3xl tracking-ultra text-gold mb-2" id="transition-logo">AJOY K SARKAR</h2>
+      <div class="h-[1px] w-32 bg-gold mx-auto" id="transition-bar"></div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent"
+    id="main-header">
+    <div class="container mx-auto px-6 md:px-12 py-6 flex items-center justify-between">
+      <a href="index.html"
+        class="font-serif text-lg md:text-xl tracking-widest text-white hover:text-gold transition-colors duration-300">
+        AJOY K <span class="text-gold">SARKAR</span>
+      </a>
+
+      <nav class="hidden md:flex space-x-8 lg:space-x-12 text-sm tracking-widest font-medium">
+        <a href="index.html" class="text-gold border-b border-gold pb-1 transition-colors duration-300">HOME</a>
+        <a href="gallery.html" class="text-white hover:text-gold transition-colors duration-300">GALLERY</a>
+        <a href="booking.html" class="text-white hover:text-gold transition-colors duration-300">BOOKING</a>
+        <a href="about.html" class="text-white hover:text-gold transition-colors duration-300">ABOUT</a>
+      </nav>
+
+      <a href="booking.html"
+        class="magnetic-btn hidden md:inline-block border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-5 py-2.5 tracking-widest uppercase transition-all duration-500 rounded-sm">
+        Book Session
+      </a>
+
+      <button class="md:hidden text-white focus:outline-none z-50" id="mobile-menu-btn"
+        aria-label="Toggle navigation menu">
+        <div class="w-6 h-[2px] bg-white mb-1.5 transition-all duration-300" id="bar1"></div>
+        <div class="w-6 h-[2px] bg-white mb-1.5 transition-all duration-300" id="bar2"></div>
+        <div class="w-6 h-[2px] bg-white transition-all duration-300" id="bar3"></div>
+      </button>
+    </div>
+
+    <div
+      class="fixed inset-0 bg-black translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center space-y-8 text-xl tracking-widest font-serif z-40"
+      id="mobile-menu">
+      <a href="index.html" class="text-gold hover:text-gold transition-colors">HOME</a>
+      <a href="gallery.html" class="text-white hover:text-gold transition-colors">GALLERY</a>
+      <a href="booking.html" class="text-white hover:text-gold transition-colors">BOOKING</a>
+      <a href="about.html" class="text-white hover:text-gold transition-colors">ABOUT</a>
+      <a href="booking.html"
+        class="mt-4 border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-6 py-3 tracking-widest uppercase transition-all duration-500">
+        Book Session
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen w-full overflow-hidden flex items-center justify-center bg-black" id="hero">
+    <div class="absolute inset-0 w-full h-full overflow-hidden">
+      <img src="Images/11.jpg" alt="Ajoy K Sarkar Cinematic Visuals"
+        class="absolute inset-0 w-full h-[120%] object-cover object-center opacity-40 scale-110 filter brightness-[0.7] contrast-[1.1] parallax-img hero-slide active"
+        data-speed="-0.15" id="hero-img-0">
+      <img src="Images/4.jpg" alt="Ajoy K Sarkar Cinematic Visuals"
+        class="absolute inset-0 w-full h-[120%] object-cover object-center opacity-0 scale-110 filter brightness-[0.7] contrast-[1.1] parallax-img hero-slide"
+        data-speed="-0.15" id="hero-img-1">
+      <img src="Images/22.jpg" alt="Ajoy K Sarkar Cinematic Visuals"
+        class="absolute inset-0 w-full h-[120%] object-cover object-center opacity-0 scale-110 filter brightness-[0.7] contrast-[1.1] parallax-img hero-slide"
+        data-speed="-0.15" id="hero-img-2">
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black"></div>
+    </div>
+
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center justify-center">
+      <p class="text-gold text-xs md:text-sm tracking-widest uppercase mb-4 opacity-0 font-medium translate-y-4"
+        id="hero-subtitle">
+        Freelance Photographer & Filmmaker • New York
+      </p>
+      <h1
+        class="font-serif text-5xl md:text-8xl tracking-widest text-white uppercase font-bold mb-6 overflow-hidden leading-tight"
+        id="hero-title">
+        <span class="block" id="hero-line-1"></span>
+        <span class="block text-outline hover:text-gold transition-all duration-500" id="hero-line-2"></span>
+      </h1>
+      <p class="text-white text-xs md:text-sm tracking-widest uppercase opacity-0 translate-y-4 max-w-lg mb-10 text-center"
+        id="hero-tagline">
+        Inspired by travel, nature, light, shadows, & composition
+      </p>
+
+      <div class="opacity-0 translate-y-4" id="hero-cta">
+        <a href="#featured"
+          class="flex flex-col items-center text-xs tracking-widest text-gold opacity-75 hover:opacity-100 transition-opacity duration-300">
+          <span class="mb-2 uppercase">Explore Gallery</span>
+          <div class="w-[1px] h-12 bg-gradient-to-b from-gold to-transparent animate-bounce"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Horizontal Scroll Featured Works Section -->
+  <section id="featured" class="relative py-24 md:py-32 bg-black px-6 md:px-12 border-t border-bordergray">
+    <div class="container mx-auto mb-16 md:mb-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between">
+        <div>
+          <span class="text-gold text-xs tracking-widest uppercase font-medium block mb-2">Portfolio Showcase</span>
+          <h2 class="font-serif text-3xl md:text-5xl tracking-widest text-white uppercase">FEATURED CAPTURES</h2>
+        </div>
+        <a href="gallery.html"
+          class="magnetic-btn mt-4 md:mt-0 text-xs tracking-widest text-gold-champagne hover:text-gold uppercase flex items-center group transition-colors duration-300">
+          View Full Gallery
+          <i
+            class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Horizontal Scroll Track -->
+    <div class="horizontal-scroll-container" id="h-scroll">
+      <div class="flex gap-6 px-6 md:px-12 pb-6" id="h-scroll-inner" style="width: max-content;">
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/1.jpg" alt="Reflections in Transit"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Travel</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">Reflections in Transit</h3>
+              <p class="text-xs text-zinc-400 mt-2">New York, 2024</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/3.jpg" alt="Chiaroscuro Form"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Shadows</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">Chiaroscuro Form</h3>
+              <p class="text-xs text-zinc-400 mt-2">Exhibited in London, 2023</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/5.jpg" alt="The Golden Hour Silent"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Nature</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">The Golden Hour Silent</h3>
+              <p class="text-xs text-zinc-400 mt-2">Upstate NY, 2024</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/6.jpg" alt="Shadow Composition"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Filmmaking</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">Shadow Composition</h3>
+              <p class="text-xs text-zinc-400 mt-2">Monkey Films Project, 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/13.jpg" alt="Geometric Solitude"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Composition</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">Geometric Solitude</h3>
+              <p class="text-xs text-zinc-400 mt-2">New York City, 2024</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/16.jpg" alt="Urban Echoes"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Street</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">Urban Echoes</h3>
+              <p class="text-xs text-zinc-400 mt-2">Manhattan, 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/9.jpg" alt="Symmetry of Leaves"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Nature</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">Symmetry of Leaves</h3>
+              <p class="text-xs text-zinc-400 mt-2">Upstate NY, 2024</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-hidden group border border-zinc-900 bg-darkgray flex-shrink-0 w-[340px] md:w-[420px]">
+          <div class="overflow-hidden relative h-[280px] md:h-[360px]">
+            <img src="Images/22.jpg" alt="Shadow Play Portrait"
+              class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-all duration-700 filter brightness-90 group-hover:brightness-100">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-6">
+              <span class="text-gold text-xs tracking-widest uppercase mb-1">Film</span>
+              <h3 class="font-serif text-lg tracking-wide text-white">Shadow Play Portrait</h3>
+              <p class="text-xs text-zinc-400 mt-2">Monkey Films, 2025</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Explore Full Gallery CTA Button -->
+    <div class="container mx-auto text-center mt-16">
+      <a href="gallery.html"
+        class="magnetic-btn inline-block border border-gold text-gold hover:bg-gold hover:text-black font-serif text-sm tracking-widest uppercase px-12 py-5 transition-all duration-500 rounded-sm">
+        Explore Full Gallery <i class="fa-solid fa-arrow-right ml-3 text-xs"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Video Reel Section -->
+  <section class="relative py-20 md:py-28 bg-darkgray border-t border-bordergray overflow-hidden">
+    <div class="container mx-auto px-6 md:px-12">
+      <div class="text-center mb-12">
+        <span class="text-gold text-xs tracking-widest uppercase font-medium block mb-2">Showreel</span>
+        <h2 class="font-serif text-3xl md:text-5xl tracking-widest text-white uppercase">REEL 2024</h2>
+        <div class="h-[1px] w-16 bg-gold mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+        <div class="relative aspect-video bg-black border border-zinc-900 overflow-hidden group">
+          <iframe
+            src="https://www.youtube.com/embed/ADMuC8ddI_A?autoplay=1&mute=1&loop=1&playlist=ADMuC8ddI_A&controls=1&showinfo=0&modestbranding=1"
+            class="w-full h-full absolute inset-0" frameborder="0" allow="autoplay; encrypted-media"
+            allowfullscreen></iframe>
+        </div>
+
+        <div class="relative aspect-video bg-black border border-zinc-900 overflow-hidden group">
+          <iframe
+            src="https://www.imdb.com/video/imdb/vi459325977/imdb/embed?autoplay=false"
+            class="w-full h-full absolute inset-0" frameborder="0" allow="autoplay; encrypted-media"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section Brief -->
+  <section class="relative py-24 md:py-32 bg-darkgray px-6 md:px-12 border-t border-bordergray overflow-hidden">
+    <div class="absolute -right-40 -top-40 w-96 h-96 bg-gold opacity-5 rounded-full filter blur-[100px]"></div>
+
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div class="lg:col-span-5 relative group reveal-item">
+          <div
+            class="absolute -inset-4 border border-gold opacity-30 transform translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500 z-0">
+          </div>
+          <div class="relative overflow-hidden z-10 bg-black">
+            <img src="Images/self.jpg" alt="Ajoy K Sarkar Portrait"
+              class="w-full object-cover h-[500px] filter brightness-90 contrast-[1.05]">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-center reveal-item">
+          <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3">About the Artist</span>
+          <h2 class="font-serif text-3xl md:text-5xl tracking-widest text-white uppercase mb-8 leading-snug">
+            CRAFTING LIGHT & <br><span class="text-gold">CINEMATIC NARRATIVES</span>
+          </h2>
+
+          <div class="space-y-6 text-zinc-300 text-sm md:text-base font-light leading-relaxed">
+            <p>
+              Based in the heart of New York, Ajoy K Sarkar is an award-winning freelance photographer and filmmaker.
+              Balancing academics at the City University of New York (CUNY) with international creative projects, Ajoy
+              documents the world through a distinct lens of mystery, scale, and dramatic contrast.
+            </p>
+            <p>
+              Recognized as a distinguished member by the <strong class="text-white">Royal Photographic Society (RPS)
+                UK</strong>, his visual exploration explores the delicate play between light and shadow. His projects
+              have been exhibited across Bangladesh, India, and the United Kingdom, and featured in prominent
+              publications including <strong class="text-white">ELLAS MAGAZINE</strong>.
+            </p>
+          </div>
+
+          <div class="mt-10 flex flex-col sm:flex-row gap-4">
+            <a href="about.html"
+              class="magnetic-btn bg-gold text-black font-semibold text-xs tracking-widest uppercase px-8 py-4 hover:bg-white hover:text-black transition-colors duration-300 rounded-sm text-center">
+              Read Biography
+            </a>
+            <a href="booking.html"
+              class="magnetic-btn border border-zinc-700 text-white font-semibold text-xs tracking-widest uppercase px-8 py-4 hover:border-gold hover:text-gold transition-colors duration-300 rounded-sm text-center">
+              Start a Project
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monkey Films Showcase Section -->
+  <section class="relative py-24 md:py-32 bg-black px-6 md:px-12 border-t border-bordergray overflow-hidden">
+    <div class="absolute inset-0 w-full h-full">
+      <img src="Images/22.jpg" alt="Monkey Films Cinematic Backplate"
+        class="w-full h-full object-cover opacity-20 filter grayscale brightness-[0.5] parallax-img" data-speed="0.1">
+      <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black"></div>
+    </div>
+
+    <div class="container mx-auto relative z-10 text-center max-w-4xl">
+      <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3 block">Production & Distribution</span>
+      <h2 class="font-serif text-3xl md:text-5xl tracking-widest text-white uppercase mb-6">MONKEY FILMS INC.</h2>
+      <div class="h-[1px] w-24 bg-gold mx-auto mb-8"></div>
+
+      <p class="text-zinc-300 text-sm md:text-base font-light leading-relaxed mb-10 max-w-2xl mx-auto">
+        Monkey Films Inc is a New York-based motion picture production and distribution house founded by Ajoy K Sarkar.
+        Dedicated to producing compelling narrative shorts, documentaries, and cinematic commercial treatments, Monkey
+        Films bridges the gap between classic artistry and modern global distribution.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left mb-12">
+        <div
+          class="p-6 bg-darkgray/80 border border-zinc-900 hover:border-gold/50 transition-all duration-300 rounded-sm">
+          <i class="fa-solid fa-video text-gold text-xl mb-4"></i>
+          <h3 class="font-serif text-lg text-white mb-2 uppercase tracking-wide">Production</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed font-light">Complete pre-to-post filmmaking pipeline based in
+            New York. Narrative shorts & creative features.</p>
+        </div>
+        <div
+          class="p-6 bg-darkgray/80 border border-zinc-900 hover:border-gold/50 transition-all duration-300 rounded-sm">
+          <i class="fa-solid fa-share-nodes text-gold text-xl mb-4"></i>
+          <h3 class="font-serif text-lg text-white mb-2 uppercase tracking-wide">Distribution</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed font-light">Providing strategic global distribution options
+            for independent projects looking for broad release.</p>
+        </div>
+        <div
+          class="p-6 bg-darkgray/80 border border-zinc-900 hover:border-gold/50 transition-all duration-300 rounded-sm">
+          <i class="fa-solid fa-film text-gold text-xl mb-4"></i>
+          <h3 class="font-serif text-lg text-white mb-2 uppercase tracking-wide">Cinematography</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed font-light">High-end cinematography, lighting direction, and
+            scene composition following a luxury, raw aesthetic.</p>
+        </div>
+      </div>
+
+      <a href="https://monkey-films.info/" target="_blank"
+        class="magnetic-btn inline-block border border-gold text-gold hover:bg-gold hover:text-black font-semibold text-xs tracking-widest uppercase px-8 py-4 transition-all duration-500 rounded-sm">
+        Visit Monkey Films
+      </a>
+    </div>
+  </section>
+
+  <!-- Exhibitions Timeline Section -->
+  <section class="relative py-24 md:py-32 bg-darkgray px-6 md:px-12 border-t border-bordergray">
+    <div class="container mx-auto max-w-4xl">
+      <div class="text-center mb-16 md:mb-24">
+        <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3 block">Exhibited Chronicles</span>
+        <h2 class="font-serif text-3xl md:text-5xl tracking-widest text-white uppercase">CAREER MILESTONES</h2>
+        <div class="h-[1px] w-24 bg-gold mx-auto mt-4"></div>
+      </div>
+
+      <div class="relative border-l border-zinc-800 ml-4 md:ml-32 py-2 space-y-12">
+        <div class="relative pl-8 md:pl-12 reveal-item">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-black border-2 border-gold rounded-full z-10"></div>
+          <div
+            class="hidden md:block absolute -left-32 top-1 text-right w-24 font-serif text-gold text-lg tracking-widest">
+            2025</div>
+          <div>
+            <span class="md:hidden text-gold text-xs font-serif tracking-widest block mb-1">2025</span>
+            <h3 class="font-serif text-lg tracking-wider text-white uppercase mb-2">Royal Photographic Society (RPS) UK
+              Recognition</h3>
+            <p class="text-xs text-zinc-400 tracking-wider uppercase mb-3">London, United Kingdom</p>
+            <p class="text-sm text-zinc-300 font-light leading-relaxed">
+              Awarded recognition from the prestigious Royal Photographic Society, highlighting Ajoy's commitment to
+              visual composition, nature portraiture, and light research.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative pl-8 md:pl-12 reveal-item">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-black border-2 border-gold rounded-full z-10"></div>
+          <div
+            class="hidden md:block absolute -left-32 top-1 text-right w-24 font-serif text-gold text-lg tracking-widest">
+            2024</div>
+          <div>
+            <span class="md:hidden text-gold text-xs font-serif tracking-widest block mb-1">2024</span>
+            <h3 class="font-serif text-lg tracking-wider text-white uppercase mb-2">London Fine Art Showcase</h3>
+            <p class="text-xs text-zinc-400 tracking-wider uppercase mb-3">London, United Kingdom</p>
+            <p class="text-sm text-zinc-300 font-light leading-relaxed">
+              Featured solo gallery installation "Shadows and Shadows" showing monochromatic street compositions and
+              travel collections.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative pl-8 md:pl-12 reveal-item">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-black border-2 border-gold rounded-full z-10"></div>
+          <div
+            class="hidden md:block absolute -left-32 top-1 text-right w-24 font-serif text-gold text-lg tracking-widest">
+            2023</div>
+          <div>
+            <span class="md:hidden text-gold text-xs font-serif tracking-widest block mb-1">2023</span>
+            <h3 class="font-serif text-lg tracking-wider text-white uppercase mb-2">Kolkata Biennial Exhibit</h3>
+            <p class="text-xs text-zinc-400 tracking-wider uppercase mb-3">Kolkata, India</p>
+            <p class="text-sm text-zinc-300 font-light leading-relaxed">
+              Participant at the international photography showcase, exploring urban transitions, rural landscapes, and
+              compositions of natural symmetry.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative pl-8 md:pl-12 reveal-item">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-black border-2 border-gold rounded-full z-10"></div>
+          <div
+            class="hidden md:block absolute -left-32 top-1 text-right w-24 font-serif text-gold text-lg tracking-widest">
+            2022</div>
+          <div>
+            <span class="md:hidden text-gold text-xs font-serif tracking-widest block mb-1">2022</span>
+            <h3 class="font-serif text-lg tracking-wider text-white uppercase mb-2">National Photographic Art Council
+            </h3>
+            <p class="text-xs text-zinc-400 tracking-wider uppercase mb-3">Dhaka, Bangladesh</p>
+            <p class="text-sm text-zinc-300 font-light leading-relaxed">
+              Debut physical exhibition showcasing natural light studies, travel documentation, and local human
+              conditions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="relative py-20 bg-black text-center px-6 md:px-12 border-t border-bordergray overflow-hidden">
+    <div class="container mx-auto max-w-xl relative z-10">
+      <h2 class="font-serif text-2xl md:text-3xl text-white uppercase tracking-widest mb-6">Let's create something
+        timeless</h2>
+      <p class="text-zinc-400 text-xs md:text-sm tracking-widest uppercase mb-8">Currently booking projects for
+        2026/2027 based in New York and Worldwide.</p>
+      <a href="booking.html"
+        class="magnetic-btn inline-block bg-gold text-black font-semibold text-xs tracking-widest uppercase px-8 py-4 hover:bg-white hover:text-black transition-colors duration-300 rounded-sm">
+        Request Booking
+      </a>
+    </div>
+  </section>
+
+  <!-- Improved Footer -->
+  <footer class="bg-black text-zinc-500 pt-16 pb-12 px-6 md:px-12 border-t border-zinc-900 text-xs tracking-wider">
+    <div class="container mx-auto">
+      <!-- Large Outline Name -->
+      <div class="text-center mb-16 reveal-item">
+        <h2 class="footer-outline-text font-serif tracking-widest uppercase select-none">AJOY K SARKAR</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4">MONKEY FILMS INC.</h4>
+          <p class="leading-relaxed font-light max-w-xs">
+            New York-based production and distribution company. Crafting cinematic narratives for global audiences.
+          </p>
+          <div class="flex space-x-4 text-lg mt-6">
+            <a href="https://www.imdb.com/name/nm6862363/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="IMDb"><i
+                class="fa-brands fa-imdb"></i></a>
+            <a href="https://kavyar.com/ajoy-k-sarkar" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300"
+              title="Kavyar Portfolio"><i class="fa-solid fa-camera-retro"></i></a>
+            <a href="https://www.instagram.com/sarkarajoy/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Instagram"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/ajoy.k.sarkar.1/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Facebook"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/ajoy-sarkar-00b24236/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NAVIGATION</h4>
+          <ul class="space-y-3 uppercase text-2xs">
+            <li><a href="index.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Home</a>
+            </li>
+            <li><a href="gallery.html"
+                class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Gallery</a></li>
+            <li><a href="booking.html"
+                class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Booking</a></li>
+            <li><a href="about.html"
+                class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">CONTACT</h4>
+          <p class="leading-relaxed font-light mb-2">New York City, NY</p>
+          <a href="mailto:info@ajoyksarkar.com" class="text-gold hover:underline">info@ajoyksarkar.com</a>
+        </div>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NEWSLETTER</h4>
+          <p class="leading-relaxed font-light mb-4 text-zinc-500">Stay updated on exhibitions, projects, and
+            behind-the-lens stories.</p>
+          <form
+            onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓'; this.querySelector('input').value='';"
+            class="flex">
+            <input type="email" placeholder="YOUR EMAIL" required
+              class="bg-transparent border border-zinc-800 focus:border-gold text-white text-2xs tracking-widest px-4 py-3 flex-1 focus:outline-none transition-colors duration-300 uppercase font-light">
+            <button type="submit"
+              class="bg-gold text-black text-2xs tracking-widest px-4 py-3 font-semibold hover:bg-white transition-colors duration-300 uppercase">
+              JOIN
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="h-[1px] bg-zinc-900 w-full mb-8"></div>
+
+      <div
+        class="flex flex-col sm:flex-row justify-between items-center text-zinc-600 font-light text-2xs space-y-4 sm:space-y-0">
+        <p>&copy; 2026 Ajoy K Sarkar. All rights reserved.</p>
+        <p class="flex items-center">
+          Monkey Films Inc.&nbsp;|&nbsp;Studies at CUNY
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+      // ===== LOADING SCREEN =====
+      (function () {
+        const loaderText = document.getElementById('loader-text');
+        const loaderBar = document.getElementById('loader-bar');
+        const loaderPercent = document.getElementById('loader-percent');
+        const loadingScreen = document.getElementById('loading-screen');
+        let progress = 0;
+
+        setTimeout(() => loaderText.classList.add('show'), 200);
+
+        const interval = setInterval(() => {
+          progress += Math.random() * 8 + 2;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            loaderBar.style.width = '100%';
+            loaderPercent.textContent = '100%';
+            setTimeout(() => loadingScreen.classList.add('hidden-loader'), 500);
+          }
+          loaderBar.style.width = progress + '%';
+          loaderPercent.textContent = Math.floor(progress) + '%';
+        }, 80);
+      })();
+
+    // ===== SCROLL PROGRESS BAR =====
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      scrollProgress.style.width = scrollPercent + '%';
+      scrollProgress.style.opacity = scrollTop > 100 ? '1' : '0';
+    });
+
+    // ===== HEADER SCROLL STYLING =====
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.remove('bg-transparent', 'border-transparent');
+        header.classList.add('bg-black/90', 'backdrop-blur-md', 'border-bordergray', 'py-4');
+      } else {
+        header.classList.add('bg-transparent', 'border-transparent');
+        header.classList.remove('bg-black/90', 'backdrop-blur-md', 'border-bordergray', 'py-4');
+      }
+    });
+
+    // ===== MOBILE MENU =====
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('translate-x-full');
+      bar1.classList.toggle('rotate-45'); bar1.classList.toggle('translate-y-2');
+      bar2.classList.toggle('opacity-0');
+      bar3.classList.toggle('-rotate-45'); bar3.classList.toggle('-translate-y-2');
+    });
+
+    // ===== PAGE TRANSITION =====
+    document.addEventListener("DOMContentLoaded", () => {
+      const transitionOverlay = document.getElementById("page-transition");
+
+      document.querySelectorAll("a").forEach(link => {
+        const href = link.getAttribute("href");
+        if (href && (href.endsWith(".html") || href.startsWith("/") || !href.includes("://"))) {
+          if (href.startsWith("#") || href.startsWith("mailto:")) return;
+          link.addEventListener("click", e => {
+            e.preventDefault();
+            transitionOverlay.style.pointerEvents = "all";
+            transitionOverlay.style.opacity = "1";
+            setTimeout(() => { window.location.href = href; }, 600);
+          });
+        }
+      });
+    });
+
+    // ===== CUSTOM CURSOR =====
+    const dot = document.getElementById('cursor-dot');
+    const outline = document.getElementById('cursor-outline');
+
+    document.addEventListener('mousemove', (e) => {
+      dot.style.left = `${e.clientX}px`;
+      dot.style.top = `${e.clientY}px`;
+      outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: 'forwards' });
+    });
+
+    const interactiveElements = document.querySelectorAll('a, button, [role="button"], img, .group, .cursor-pointer, input, select, textarea');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        dot.classList.add('w-[12px]', 'h-[12px]', 'bg-white');
+        dot.classList.remove('bg-gold');
+        outline.classList.add('w-[60px]', 'h-[60px]', 'border-white', 'bg-gold/10');
+        outline.classList.remove('border-gold');
+      });
+      el.addEventListener('mouseleave', () => {
+        dot.classList.remove('w-[12px]', 'h-[12px]', 'bg-white');
+        dot.classList.add('bg-gold');
+        outline.classList.remove('w-[60px]', 'h-[60px]', 'border-white', 'bg-gold/10');
+        outline.classList.add('border-gold');
+      });
+    });
+
+    // ===== MAGNETIC BUTTONS =====
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+        btn.style.transition = 'transform 0.4s ease';
+      });
+      btn.addEventListener('mouseenter', () => {
+        btn.style.transition = 'transform 0.15s ease';
+      });
+    });
+
+    // ===== HORIZONTAL SCROLL WITH MOUSE WHEEL =====
+    const hScroll = document.getElementById('h-scroll');
+    let scrollVelocity = 0;
+    let isScrolling = false;
+
+    hScroll.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      scrollVelocity += e.deltaY * 0.8;
+      if (!isScrolling) {
+        isScrolling = true;
+        requestAnimationFrame(function smoothScroll() {
+          hScroll.scrollLeft += scrollVelocity;
+          scrollVelocity *= 0.85;
+          if (Math.abs(scrollVelocity) > 0.5) {
+            requestAnimationFrame(smoothScroll);
+          } else {
+            isScrolling = false;
+            scrollVelocity = 0;
+          }
+        });
+      }
+    }, { passive: false });
+
+    // ===== PARALLAX SCROLLING =====
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      document.querySelectorAll('.parallax-img').forEach(img => {
+        const parent = img.parentElement;
+        const parentTop = parent.offsetTop;
+        const parentHeight = parent.offsetHeight;
+        if (scrolled + window.innerHeight > parentTop && scrolled < parentTop + parentHeight) {
+          const speed = parseFloat(img.getAttribute('data-speed')) || 0.1;
+          const yPos = (scrolled - parentTop) * speed;
+          img.style.transform = `translate3d(0, ${yPos}px, 0) scale(1.1)`;
+        }
+      });
+    });
+
+    // ===== INTERSECTION OBSERVER =====
+    const revealItems = document.querySelectorAll('.reveal-item');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { root: null, threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    revealItems.forEach(item => revealObserver.observe(item));
+
+    // ===== VIDEO EXPAND TO FULLSCREEN =====
+    function expandVideo() {
+      const container = document.getElementById('video-container');
+      const overlay = document.getElementById('video-overlay');
+      const iframe = document.getElementById('video-iframe');
+
+      overlay.style.opacity = '0';
+      overlay.style.pointerEvents = 'none';
+
+      // Update iframe src to unmute and show controls
+      iframe.src = iframe.src.replace('mute=1', 'mute=0').replace('controls=0', 'controls=1');
+
+      if (container.requestFullscreen) container.requestFullscreen();
+      else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        const overlay = document.getElementById('video-overlay');
+        const iframe = document.getElementById('video-iframe');
+        overlay.style.opacity = '1';
+        overlay.style.pointerEvents = 'auto';
+        iframe.src = iframe.src.replace('mute=0', 'mute=1').replace('controls=1', 'controls=0');
+      }
+    });
+
+    // ===== GSAP: HERO TEXT SPLIT LETTER ANIMATION =====
+    window.addEventListener('load', () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Split text into individual letter spans
+      function splitText(elementId, text) {
+        const el = document.getElementById(elementId);
+        el.innerHTML = '';
+        text.split('').forEach((char, i) => {
+          const span = document.createElement('span');
+          span.className = 'hero-letter';
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          span.style.display = 'inline-block';
+          el.appendChild(span);
+        });
+      }
+
+      splitText('hero-line-1', 'AJOY K.');
+      splitText('hero-line-2', 'SARKAR');
+
+      // Animate hero bg slides
+      gsap.fromTo('.hero-slide',
+        { scale: 1.25, filter: 'brightness(0.2) contrast(1.2)' },
+        { scale: 1.1, filter: 'brightness(0.7) contrast(1.1)', duration: 2.2, delay: 1.5 }
+      );
+
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.2 }, delay: 1.8 });
+
+      tl.to('#hero-subtitle', { opacity: 1, y: 0 })
+        .to('#hero-line-1 .hero-letter', {
+          opacity: 1, y: 0, rotateX: 0, stagger: 0.06, duration: 0.8, ease: 'back.out(1.5)'
+        }, '-=0.6')
+        .to('#hero-line-2 .hero-letter', {
+          opacity: 1, y: 0, rotateX: 0, stagger: 0.06, duration: 0.8, ease: 'back.out(1.5)'
+        }, '-=0.5')
+        .to('#hero-tagline', { opacity: 0.8, y: 0 }, '-=0.4')
+        .to('#hero-cta', { opacity: 1, y: 0 }, '-=0.3');
+
+      // ===== HERO BACKGROUND SLIDESHOW CYCLE =====
+      let currentSlide = 0;
+      const slides = document.querySelectorAll('.hero-slide');
+
+      setInterval(() => {
+        // Fade out current slide
+        slides[currentSlide].classList.remove('opacity-40');
+        slides[currentSlide].classList.add('opacity-0');
+
+        // Next slide
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        // Fade in next slide
+        slides[currentSlide].classList.remove('opacity-0');
+        slides[currentSlide].classList.add('opacity-40');
+      }, 5000);
+    });
+  </script>
+</body>
+
+</html>
