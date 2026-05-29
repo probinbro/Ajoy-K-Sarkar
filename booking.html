@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Booking & Services | Ajoy K Sarkar</title>
-  <meta name="description" content="Book a photography or filmmaking session in New York with Ajoy K Sarkar. Premium services, luxury packages, and production inquiries.">
+  <meta name="description"
+    content="Book a photography or filmmaking session in New York with Ajoy K Sarkar. Premium services, luxury packages, and production inquiries.">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -28,37 +30,169 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
   <style>
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #000; }
-    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #AA7C11; }
-    .custom-cursor-dot { width: 8px; height: 8px; background-color: #D4AF37; border-radius: 50%; position: fixed; transform: translate(-50%,-50%); pointer-events: none; z-index: 9999; transition: width 0.3s, height 0.3s, background-color 0.3s; }
-    .custom-cursor-outline { width: 40px; height: 40px; border: 1px solid #D4AF37; border-radius: 50%; position: fixed; transform: translate(-50%,-50%); pointer-events: none; z-index: 9998; transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s; }
-    @media (hover: none) and (pointer: coarse) { .custom-cursor-dot, .custom-cursor-outline { display: none; } }
-    .reveal-item { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.25,1,0.5,1); }
-    .reveal-item.active { opacity: 1; transform: translateY(0); }
-    #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: #D4AF37; z-index: 99999; transition: opacity 0.3s; opacity: 0; }
-    #loading-screen { position: fixed; inset: 0; z-index: 100000; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
-    #loading-screen.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
-    #loading-screen .loader-text { font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 0.4em; color: #D4AF37; opacity: 0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease; }
-    #loading-screen .loader-text.show { opacity: 1; transform: translateY(0); }
-    #loading-screen .loader-bar-track { width: 200px; height: 1px; background: rgba(212,175,55,0.15); margin-top: 24px; }
-    #loading-screen .loader-bar-fill { height: 100%; width: 0%; background: #D4AF37; transition: width 0.1s linear; }
-    #loading-screen .loader-percent { font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em; color: rgba(212,175,55,0.6); margin-top: 12px; }
-    #noise-overlay { position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-repeat: repeat; background-size: 256px 256px; }
-    .footer-outline-text { color: transparent; -webkit-text-stroke: 1px rgba(212,175,55,0.25); font-size: clamp(3rem,8vw,7rem); line-height: 1; }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #AA7C11;
+    }
+
+    .custom-cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #D4AF37;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.3s, height 0.3s, background-color 0.3s;
+    }
+
+    .custom-cursor-outline {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #D4AF37;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9998;
+      transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+
+      .custom-cursor-dot,
+      .custom-cursor-outline {
+        display: none;
+      }
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .reveal-item.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: #D4AF37;
+      z-index: 99999;
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #loading-screen.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #loading-screen .loader-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 5vw, 2rem);
+      letter-spacing: clamp(0.2em, 2vw, 0.4em);
+      padding-left: clamp(0.2em, 2vw, 0.4em);
+      color: #D4AF37;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+      white-space: nowrap;
+    }
+
+    #loading-screen .loader-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #loading-screen .loader-bar-track {
+      width: 200px;
+      height: 1px;
+      background: rgba(212, 175, 55, 0.15);
+      margin-top: 24px;
+    }
+
+    #loading-screen .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #D4AF37;
+      transition: width 0.1s linear;
+    }
+
+    #loading-screen .loader-percent {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: rgba(212, 175, 55, 0.6);
+      margin-top: 12px;
+    }
+
+    #noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    .footer-outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(212, 175, 55, 0.25);
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1;
+    }
   </style>
 </head>
+
 <body class="bg-black text-white font-sans overflow-x-hidden">
 
   <div id="loading-screen">
     <div class="loader-text" id="loader-text">AJOY K SARKAR</div>
-    <div class="loader-bar-track"><div class="loader-bar-fill" id="loader-bar"></div></div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
     <div class="loader-percent" id="loader-percent">0%</div>
   </div>
   <div id="scroll-progress"></div>
@@ -66,43 +200,56 @@
   <div class="custom-cursor-dot" id="cursor-dot"></div>
   <div class="custom-cursor-outline" id="cursor-outline"></div>
 
-  <div id="page-transition" class="fixed inset-0 bg-black z-[10000] flex items-center justify-center pointer-events-none transition-all duration-700 opacity-0">
+  <div id="page-transition"
+    class="fixed inset-0 bg-black z-[10000] flex items-center justify-center pointer-events-none transition-all duration-700 opacity-0">
     <div class="text-center">
       <h2 class="font-serif text-3xl tracking-ultra text-gold mb-2 pl-[0.4em]">RESERVE SESSION</h2>
       <div class="h-[1px] w-32 bg-gold mx-auto"></div>
     </div>
   </div>
 
-  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent" id="main-header">
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent border-b border-transparent"
+    id="main-header">
     <div class="container mx-auto px-6 md:px-12 py-6 flex items-center justify-between">
-      <a href="index.html" class="font-serif text-lg md:text-xl tracking-widest text-white hover:text-gold transition-colors duration-300">AJOY K <span class="text-gold">SARKAR</span></a>
+      <a href="index.html"
+        class="font-serif text-lg md:text-xl tracking-widest text-white hover:text-gold transition-colors duration-300">AJOY
+        K <span class="text-gold">SARKAR</span></a>
       <nav class="hidden md:flex space-x-8 lg:space-x-12 text-sm tracking-widest font-medium">
         <a href="index.html" class="text-white hover:text-gold transition-colors duration-300">HOME</a>
         <a href="gallery.html" class="text-white hover:text-gold transition-colors duration-300">GALLERY</a>
         <a href="booking.html" class="text-gold border-b border-gold pb-1 transition-colors duration-300">BOOKING</a>
         <a href="about.html" class="text-white hover:text-gold transition-colors duration-300">ABOUT</a>
       </nav>
-      <a href="booking.html" class="magnetic-btn hidden md:inline-block border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-5 py-2.5 tracking-widest uppercase transition-all duration-500 rounded-sm">Book Session</a>
-      <button class="md:hidden text-white focus:outline-none z-50" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+      <a href="booking.html"
+        class="magnetic-btn hidden md:inline-block border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-5 py-2.5 tracking-widest uppercase transition-all duration-500 rounded-sm">Book
+        Session</a>
+      <button class="md:hidden text-white focus:outline-none z-50" id="mobile-menu-btn"
+        aria-label="Toggle navigation menu">
         <div class="w-6 h-[2px] bg-white mb-1.5 transition-all duration-300" id="bar1"></div>
         <div class="w-6 h-[2px] bg-white mb-1.5 transition-all duration-300" id="bar2"></div>
         <div class="w-6 h-[2px] bg-white transition-all duration-300" id="bar3"></div>
       </button>
     </div>
-    <div class="fixed inset-0 bg-black translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center space-y-8 text-xl tracking-widest font-serif z-40" id="mobile-menu">
+    <div
+      class="fixed inset-0 bg-black translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center space-y-8 text-xl tracking-widest font-serif z-40"
+      id="mobile-menu">
       <a href="index.html" class="text-white hover:text-gold transition-colors">HOME</a>
       <a href="gallery.html" class="text-white hover:text-gold transition-colors">GALLERY</a>
       <a href="booking.html" class="text-gold hover:text-gold transition-colors">BOOKING</a>
       <a href="about.html" class="text-white hover:text-gold transition-colors">ABOUT</a>
-      <a href="booking.html" class="mt-4 border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-6 py-3 tracking-widest uppercase transition-all duration-500">Book Session</a>
+      <a href="booking.html"
+        class="mt-4 border border-gold text-gold hover:bg-gold hover:text-black text-xs font-semibold px-6 py-3 tracking-widest uppercase transition-all duration-500">Book
+        Session</a>
     </div>
   </header>
 
   <section class="relative pt-36 pb-12 bg-black px-6 md:px-12 text-center">
     <div class="container mx-auto">
-      <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3 block">Collaborations & Commission</span>
+      <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3 block">Collaborations &
+        Commission</span>
       <h1 class="font-serif text-4xl md:text-6xl tracking-widest text-white uppercase mb-4">SERVICES & BOOKING</h1>
-      <p class="text-zinc-500 text-xs md:text-sm tracking-widest uppercase max-w-lg mx-auto">Reserve a tailored photographic or film shoot in New York or globally.</p>
+      <p class="text-zinc-500 text-xs md:text-sm tracking-widest uppercase max-w-lg mx-auto">Reserve a tailored
+        photographic or film shoot in New York or globally.</p>
       <div class="h-[1px] w-16 bg-gold mx-auto mt-6"></div>
     </div>
   </section>
@@ -111,30 +258,42 @@
   <section class="relative bg-black px-6 md:px-12 py-12">
     <div class="container mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="p-8 bg-darkgray border border-zinc-950 hover:border-gold/30 transition-all duration-500 rounded-sm reveal-item active">
-          <div class="w-12 h-12 bg-zinc-900 border border-gold/25 flex items-center justify-center rounded-sm mb-6 text-gold text-lg"><i class="fa-solid fa-camera"></i></div>
+        <div
+          class="p-8 bg-darkgray border border-zinc-950 hover:border-gold/30 transition-all duration-500 rounded-sm reveal-item active">
+          <div
+            class="w-12 h-12 bg-zinc-900 border border-gold/25 flex items-center justify-center rounded-sm mb-6 text-gold text-lg">
+            <i class="fa-solid fa-camera"></i></div>
           <h3 class="font-serif text-xl text-white uppercase tracking-wider mb-4">Editorial Photography</h3>
-          <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">High-fashion spreads, portrait portfolios, travel photography, and nature features.</p>
+          <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">High-fashion spreads, portrait portfolios,
+            travel photography, and nature features.</p>
           <ul class="text-xs text-zinc-500 space-y-2 font-medium">
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> HIGH-END EDITORIAL</li>
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> STREET & URBAN ESSAYS</li>
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> OUTDOOR NATURE CAMPAIGNS</li>
           </ul>
         </div>
-        <div class="p-8 bg-darkgray border border-zinc-950 hover:border-gold/30 transition-all duration-500 rounded-sm reveal-item active">
-          <div class="w-12 h-12 bg-zinc-900 border border-gold/25 flex items-center justify-center rounded-sm mb-6 text-gold text-lg"><i class="fa-solid fa-video"></i></div>
+        <div
+          class="p-8 bg-darkgray border border-zinc-950 hover:border-gold/30 transition-all duration-500 rounded-sm reveal-item active">
+          <div
+            class="w-12 h-12 bg-zinc-900 border border-gold/25 flex items-center justify-center rounded-sm mb-6 text-gold text-lg">
+            <i class="fa-solid fa-video"></i></div>
           <h3 class="font-serif text-xl text-white uppercase tracking-wider mb-4">Filmmaking & Direction</h3>
-          <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">Cinematic short films, creative music videos, promotional teasers, and travel documentaries.</p>
+          <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">Cinematic short films, creative music videos,
+            promotional teasers, and travel documentaries.</p>
           <ul class="text-xs text-zinc-500 space-y-2 font-medium">
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> NARRATIVE DIRECTING</li>
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> CINEMATOGRAPHY ARRI/RED</li>
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> COMMERCIAL CREATIVE TRAILERS</li>
           </ul>
         </div>
-        <div class="p-8 bg-darkgray border border-zinc-950 hover:border-gold/30 transition-all duration-500 rounded-sm reveal-item active">
-          <div class="w-12 h-12 bg-zinc-900 border border-gold/25 flex items-center justify-center rounded-sm mb-6 text-gold text-lg"><i class="fa-solid fa-clapperboard"></i></div>
+        <div
+          class="p-8 bg-darkgray border border-zinc-950 hover:border-gold/30 transition-all duration-500 rounded-sm reveal-item active">
+          <div
+            class="w-12 h-12 bg-zinc-900 border border-gold/25 flex items-center justify-center rounded-sm mb-6 text-gold text-lg">
+            <i class="fa-solid fa-clapperboard"></i></div>
           <h3 class="font-serif text-xl text-white uppercase tracking-wider mb-4">Monkey Films Production</h3>
-          <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">Full-scale film production and global distribution assistance for independent filmmakers.</p>
+          <p class="text-sm text-zinc-400 font-light leading-relaxed mb-6">Full-scale film production and global
+            distribution assistance for independent filmmakers.</p>
           <ul class="text-xs text-zinc-500 space-y-2 font-medium">
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> FULL PRODUCTION PIPELINE</li>
             <li><i class="fa-solid fa-chevron-right text-gold text-3xs mr-2"></i> INDEPENDENT FILM DISTRIBUTION</li>
@@ -154,11 +313,13 @@
         <div class="h-[1px] w-24 bg-gold mx-auto mt-4"></div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
-        <div class="bg-black p-8 border border-zinc-900 flex flex-col justify-between hover:border-gold/25 transition-all duration-500 rounded-sm reveal-item">
+        <div
+          class="bg-black p-8 border border-zinc-900 flex flex-col justify-between hover:border-gold/25 transition-all duration-500 rounded-sm reveal-item">
           <div>
             <span class="text-gold text-2xs tracking-widest uppercase font-medium block mb-2">The Outline</span>
             <h3 class="font-serif text-2xl text-white uppercase mb-4">BASIC SESSION</h3>
-            <div class="text-3xl font-serif text-white mb-6">$450 <span class="text-xs text-zinc-500">/ project</span></div>
+            <div class="text-3xl font-serif text-white mb-6">$450 <span class="text-xs text-zinc-500">/ project</span>
+            </div>
             <div class="h-[1px] bg-zinc-900 w-full mb-6"></div>
             <ul class="space-y-4 text-xs text-zinc-400 font-light mb-8">
               <li><i class="fa-solid fa-check text-gold mr-3"></i> 2-Hour photography shoot</li>
@@ -168,14 +329,20 @@
               <li><i class="fa-solid fa-check text-gold mr-3"></i> 3-Day delivery time</li>
             </ul>
           </div>
-          <button onclick="selectPackage('Basic Session')" class="magnetic-btn w-full py-4 border border-zinc-800 text-white hover:border-gold hover:text-gold text-2xs font-semibold tracking-widest uppercase transition-all duration-300 rounded-sm">Select Plan</button>
+          <button onclick="selectPackage('Basic Session')"
+            class="magnetic-btn w-full py-4 border border-zinc-800 text-white hover:border-gold hover:text-gold text-2xs font-semibold tracking-widest uppercase transition-all duration-300 rounded-sm">Select
+            Plan</button>
         </div>
-        <div class="bg-black p-8 border-2 border-gold flex flex-col justify-between relative hover:shadow-[0_0_20px_rgba(212,175,55,0.1)] transition-all duration-500 rounded-sm reveal-item">
-          <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-gold text-black font-semibold text-3xs tracking-widest uppercase px-4 py-1 rounded-full">Recommended</div>
+        <div
+          class="bg-black p-8 border-2 border-gold flex flex-col justify-between relative hover:shadow-[0_0_20px_rgba(212,175,55,0.1)] transition-all duration-500 rounded-sm reveal-item">
+          <div
+            class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-gold text-black font-semibold text-3xs tracking-widest uppercase px-4 py-1 rounded-full">
+            Recommended</div>
           <div>
             <span class="text-gold text-2xs tracking-widest uppercase font-medium block mb-2">The Narrative</span>
             <h3 class="font-serif text-2xl text-white uppercase mb-4">STANDARD COMMISSION</h3>
-            <div class="text-3xl font-serif text-white mb-6">$950 <span class="text-xs text-zinc-500">/ project</span></div>
+            <div class="text-3xl font-serif text-white mb-6">$950 <span class="text-xs text-zinc-500">/ project</span>
+            </div>
             <div class="h-[1px] bg-zinc-900 w-full mb-6"></div>
             <ul class="space-y-4 text-xs text-zinc-400 font-light mb-8">
               <li><i class="fa-solid fa-check text-gold mr-3"></i> 4-Hour photography & filmmaker shoot</li>
@@ -185,13 +352,17 @@
               <li><i class="fa-solid fa-check text-gold mr-3"></i> Private digital delivery & print rights</li>
             </ul>
           </div>
-          <button onclick="selectPackage('Standard Commission')" class="magnetic-btn w-full py-4 bg-gold text-black hover:bg-white hover:text-black text-2xs font-semibold tracking-widest uppercase transition-all duration-300 rounded-sm">Select Plan</button>
+          <button onclick="selectPackage('Standard Commission')"
+            class="magnetic-btn w-full py-4 bg-gold text-black hover:bg-white hover:text-black text-2xs font-semibold tracking-widest uppercase transition-all duration-300 rounded-sm">Select
+            Plan</button>
         </div>
-        <div class="bg-black p-8 border border-zinc-900 flex flex-col justify-between hover:border-gold/25 transition-all duration-500 rounded-sm reveal-item">
+        <div
+          class="bg-black p-8 border border-zinc-900 flex flex-col justify-between hover:border-gold/25 transition-all duration-500 rounded-sm reveal-item">
           <div>
             <span class="text-gold text-2xs tracking-widest uppercase font-medium block mb-2">The Masterpiece</span>
             <h3 class="font-serif text-2xl text-white uppercase mb-4">PREMIUM CINEMA</h3>
-            <div class="text-3xl font-serif text-white mb-6">$1,950 <span class="text-xs text-zinc-500">/ project</span></div>
+            <div class="text-3xl font-serif text-white mb-6">$1,950 <span class="text-xs text-zinc-500">/ project</span>
+            </div>
             <div class="h-[1px] bg-zinc-900 w-full mb-6"></div>
             <ul class="space-y-4 text-xs text-zinc-400 font-light mb-8">
               <li><i class="fa-solid fa-check text-gold mr-3"></i> Full-day shoot (Photography & Filmmaking)</li>
@@ -201,7 +372,9 @@
               <li><i class="fa-solid fa-check text-gold mr-3"></i> Monkey Films distribution consultancy</li>
             </ul>
           </div>
-          <button onclick="selectPackage('Premium Cinema')" class="magnetic-btn w-full py-4 border border-zinc-800 text-white hover:border-gold hover:text-gold text-2xs font-semibold tracking-widest uppercase transition-all duration-300 rounded-sm">Select Plan</button>
+          <button onclick="selectPackage('Premium Cinema')"
+            class="magnetic-btn w-full py-4 border border-zinc-800 text-white hover:border-gold hover:text-gold text-2xs font-semibold tracking-widest uppercase transition-all duration-300 rounded-sm">Select
+            Plan</button>
         </div>
       </div>
     </div>
@@ -215,51 +388,101 @@
           <div>
             <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3 block">Availability</span>
             <h2 class="font-serif text-2xl md:text-3xl text-white uppercase tracking-wider">SELECT A DATE</h2>
-            <p class="text-xs text-zinc-500 uppercase tracking-widest mt-2 leading-relaxed">Click on an available date to update the booking form.</p>
+            <p class="text-xs text-zinc-500 uppercase tracking-widest mt-2 leading-relaxed">Click on an available date
+              to update the booking form.</p>
           </div>
           <div class="bg-darkgray border border-zinc-900 p-6 rounded-sm shadow-xl">
             <div class="flex items-center justify-between mb-6">
               <span class="font-serif text-sm tracking-widest uppercase text-white">June 2026</span>
             </div>
-            <div class="grid grid-cols-7 gap-2 text-center text-zinc-600 font-serif text-3xs tracking-widest mb-4"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+            <div class="grid grid-cols-7 gap-2 text-center text-zinc-600 font-serif text-3xs tracking-widest mb-4">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
             <div class="grid grid-cols-7 gap-2 text-center text-xs font-serif" id="calendar-grid">
               <span></span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(1,this)">1</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(2,this)">2</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(3,this)">3</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(4,this)">4</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(1,this)">1</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(2,this)">2</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(3,this)">3</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(4,this)">4</span>
               <span class="py-2 text-zinc-700 line-through cursor-not-allowed">5</span>
               <span class="py-2 text-zinc-700 line-through cursor-not-allowed">6</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(7,this)">7</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(8,this)">8</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(9,this)">9</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(10,this)">10</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(11,this)">11</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(7,this)">7</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(8,this)">8</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(9,this)">9</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(10,this)">10</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(11,this)">11</span>
               <span class="py-2 text-zinc-700 line-through cursor-not-allowed">12</span>
               <span class="py-2 text-zinc-700 line-through cursor-not-allowed">13</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(14,this)">14</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(15,this)">15</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(16,this)">16</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(17,this)">17</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(18,this)">18</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(14,this)">14</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(15,this)">15</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(16,this)">16</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(17,this)">17</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(18,this)">18</span>
               <span class="py-2 text-zinc-700 line-through cursor-not-allowed">19</span>
               <span class="py-2 text-zinc-700 line-through cursor-not-allowed">20</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(21,this)">21</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(22,this)">22</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(23,this)">23</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(24,this)">24</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(25,this)">25</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(26,this)">26</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(21,this)">21</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(22,this)">22</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(23,this)">23</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(24,this)">24</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(25,this)">25</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(26,this)">26</span>
               <span class="py-2 text-zinc-700 line-through cursor-not-allowed">27</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(28,this)">28</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(29,this)">29</span>
-              <span class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all" onclick="clickDate(30,this)">30</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(28,this)">28</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(29,this)">29</span>
+              <span
+                class="py-2 text-zinc-400 border border-transparent rounded-sm cursor-pointer hover:border-gold transition-all"
+                onclick="clickDate(30,this)">30</span>
             </div>
             <div class="h-[1px] bg-zinc-900 w-full my-4"></div>
             <div class="flex items-center space-x-6 text-3xs tracking-widest text-zinc-500 uppercase">
-              <div class="flex items-center"><span class="w-2.5 h-2.5 border border-zinc-700 inline-block mr-2"></span> Open</div>
+              <div class="flex items-center"><span class="w-2.5 h-2.5 border border-zinc-700 inline-block mr-2"></span>
+                Open</div>
               <div class="flex items-center"><span class="w-2.5 h-2.5 bg-gold inline-block mr-2"></span> Selected</div>
-              <div class="flex items-center"><span class="w-2.5 h-2.5 text-zinc-700 line-through inline-block mr-2">12</span> Booked</div>
+              <div class="flex items-center"><span
+                  class="w-2.5 h-2.5 text-zinc-700 line-through inline-block mr-2">12</span> Booked</div>
             </div>
           </div>
           <div class="space-y-4 text-xs font-light text-zinc-400">
@@ -274,20 +497,33 @@
         <div class="lg:col-span-7 bg-darkgray border border-zinc-950 p-8 md:p-10 rounded-sm shadow-xl reveal-item">
           <span class="text-gold text-xs tracking-widest uppercase font-medium mb-3 block">Reservation Form</span>
           <h2 class="font-serif text-2xl md:text-3xl text-white uppercase tracking-wider mb-8">SECURE A SESSION</h2>
-          <div id="booking-success" class="hidden mb-6 p-6 border border-gold/30 bg-gold/5 text-center text-sm rounded-sm">
+          <div id="booking-success"
+            class="hidden mb-6 p-6 border border-gold/30 bg-gold/5 text-center text-sm rounded-sm">
             <i class="fa-solid fa-circle-check text-gold text-2xl mb-3"></i>
             <h4 class="font-serif text-white uppercase tracking-widest font-semibold">Request Received</h4>
-            <p class="text-zinc-400 font-light mt-1">Thank you. Ajoy K Sarkar will review your booking schedule and reach back shortly.</p>
+            <p class="text-zinc-400 font-light mt-1">Thank you. Ajoy K Sarkar will review your booking schedule and
+              reach back shortly.</p>
           </div>
-          <form id="booking-form" onsubmit="submitForm(event)" class="space-y-6 text-xs tracking-wider uppercase font-medium">
+          <form id="booking-form" onsubmit="submitForm(event)"
+            class="space-y-6 text-xs tracking-wider uppercase font-medium">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div><label for="name" class="block text-zinc-400 mb-2">FULL NAME *</label><input type="text" id="name" required class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none uppercase font-light"></div>
-              <div><label for="email" class="block text-zinc-400 mb-2">EMAIL ADDRESS *</label><input type="email" id="email" required class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none font-light"></div>
+              <div><label for="name" class="block text-zinc-400 mb-2">FULL NAME *</label><input type="text" id="name"
+                  required
+                  class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none uppercase font-light">
+              </div>
+              <div><label for="email" class="block text-zinc-400 mb-2">EMAIL ADDRESS *</label><input type="email"
+                  id="email" required
+                  class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none font-light">
+              </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div><label for="booking-date" class="block text-zinc-400 mb-2">SELECTED DATE *</label><input type="text" id="booking-date" required readonly placeholder="SELECT FROM CALENDAR" class="w-full bg-black/50 border border-zinc-800 text-gold focus:border-gold px-4 py-3 text-sm cursor-not-allowed rounded-sm focus:outline-none font-light uppercase"></div>
+              <div><label for="booking-date" class="block text-zinc-400 mb-2">SELECTED DATE *</label><input type="text"
+                  id="booking-date" required readonly placeholder="SELECT FROM CALENDAR"
+                  class="w-full bg-black/50 border border-zinc-800 text-gold focus:border-gold px-4 py-3 text-sm cursor-not-allowed rounded-sm focus:outline-none font-light uppercase">
+              </div>
               <div><label for="package-select" class="block text-zinc-400 mb-2">SERVICE TYPE / PACKAGE *</label>
-                <select id="package-select" required class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none font-light uppercase">
+                <select id="package-select" required
+                  class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none font-light uppercase">
                   <option value="" disabled selected>CHOOSE AN OPTION</option>
                   <option value="Basic Session">BASIC SESSION - $450</option>
                   <option value="Standard Commission">STANDARD COMMISSION - $950</option>
@@ -297,8 +533,13 @@
                 </select>
               </div>
             </div>
-            <div><label for="details" class="block text-zinc-400 mb-2">PROJECT VISION & DETAILS *</label><textarea id="details" rows="5" required placeholder="DESCRIBE YOUR CREATIVE VISION..." class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none font-light uppercase resize-none"></textarea></div>
-            <button type="submit" class="magnetic-btn w-full bg-gold text-black hover:bg-white hover:text-black font-semibold text-xs tracking-widest uppercase py-4 transition-all duration-300 rounded-sm">Send Booking Request</button>
+            <div><label for="details" class="block text-zinc-400 mb-2">PROJECT VISION & DETAILS *</label><textarea
+                id="details" rows="5" required placeholder="DESCRIBE YOUR CREATIVE VISION..."
+                class="w-full bg-black border border-zinc-800 text-white focus:border-gold px-4 py-3 text-sm transition-colors rounded-sm focus:outline-none font-light uppercase resize-none"></textarea>
+            </div>
+            <button type="submit"
+              class="magnetic-btn w-full bg-gold text-black hover:bg-white hover:text-black font-semibold text-xs tracking-widest uppercase py-4 transition-all duration-300 rounded-sm">Send
+              Booking Request</button>
           </form>
         </div>
       </div>
@@ -308,37 +549,65 @@
   <!-- Improved Footer -->
   <footer class="bg-black text-zinc-500 pt-16 pb-12 px-6 md:px-12 border-t border-zinc-900 text-xs tracking-wider">
     <div class="container mx-auto">
-      <div class="text-center mb-16 reveal-item"><h2 class="footer-outline-text font-serif tracking-widest uppercase select-none">AJOY K SARKAR</h2></div>
+      <div class="text-center mb-16 reveal-item">
+        <h2 class="footer-outline-text font-serif tracking-widest uppercase select-none">AJOY K SARKAR</h2>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
         <div>
           <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4">MONKEY FILMS INC.</h4>
           <p class="leading-relaxed font-light max-w-xs">New York-based production and distribution company.</p>
           <div class="flex space-x-4 text-lg mt-6">
-            <a href="https://www.imdb.com/name/nm6862363/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="IMDb"><i class="fa-brands fa-imdb"></i></a>
-            <a href="https://kavyar.com/ajoy-k-sarkar" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Kavyar Portfolio"><i class="fa-solid fa-camera-retro"></i></a>
-            <a href="https://www.instagram.com/sarkarajoy/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.facebook.com/ajoy.k.sarkar.1/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/ajoy-sarkar-00b24236/" target="_blank" class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.imdb.com/name/nm6862363/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="IMDb"><i
+                class="fa-brands fa-imdb"></i></a>
+            <a href="https://kavyar.com/ajoy-k-sarkar" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300"
+              title="Kavyar Portfolio"><i class="fa-solid fa-camera-retro"></i></a>
+            <a href="https://www.instagram.com/sarkarajoy/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Instagram"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/ajoy.k.sarkar.1/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="Facebook"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/ajoy-sarkar-00b24236/" target="_blank"
+              class="text-zinc-600 hover:text-gold hover:scale-125 transition-all duration-300" title="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
           </div>
         </div>
-        <div><h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NAVIGATION</h4>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NAVIGATION</h4>
           <ul class="space-y-3 uppercase text-2xs">
-            <li><a href="index.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Home</a></li>
-            <li><a href="gallery.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Gallery</a></li>
-            <li><a href="booking.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Booking</a></li>
-            <li><a href="about.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">About</a></li>
+            <li><a href="index.html" class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Home</a>
+            </li>
+            <li><a href="gallery.html"
+                class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Gallery</a></li>
+            <li><a href="booking.html"
+                class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">Booking</a></li>
+            <li><a href="about.html"
+                class="hover:text-gold hover:tracking-[.35em] transition-all duration-300">About</a></li>
           </ul>
         </div>
-        <div><h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">CONTACT</h4><p class="leading-relaxed font-light mb-2">New York City, NY</p><a href="mailto:info@ajoyksarkar.com" class="text-gold hover:underline">info@ajoyksarkar.com</a></div>
-        <div><h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NEWSLETTER</h4><p class="leading-relaxed font-light mb-4 text-zinc-500">Stay updated on exhibitions and projects.</p>
-          <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓'; this.querySelector('input').value='';" class="flex">
-            <input type="email" placeholder="YOUR EMAIL" required class="bg-transparent border border-zinc-800 focus:border-gold text-white text-2xs tracking-widest px-4 py-3 flex-1 focus:outline-none transition-colors duration-300 uppercase font-light">
-            <button type="submit" class="bg-gold text-black text-2xs tracking-widest px-4 py-3 font-semibold hover:bg-white transition-colors duration-300 uppercase">JOIN</button>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">CONTACT</h4>
+          <p class="leading-relaxed font-light mb-2">New York City, NY</p><a href="mailto:info@ajoyksarkar.com"
+            class="text-gold hover:underline">info@ajoyksarkar.com</a>
+        </div>
+        <div>
+          <h4 class="font-serif text-sm text-white uppercase tracking-widest mb-4 font-semibold">NEWSLETTER</h4>
+          <p class="leading-relaxed font-light mb-4 text-zinc-500">Stay updated on exhibitions and projects.</p>
+          <form
+            onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓'; this.querySelector('input').value='';"
+            class="flex">
+            <input type="email" placeholder="YOUR EMAIL" required
+              class="bg-transparent border border-zinc-800 focus:border-gold text-white text-2xs tracking-widest px-4 py-3 flex-1 focus:outline-none transition-colors duration-300 uppercase font-light">
+            <button type="submit"
+              class="bg-gold text-black text-2xs tracking-widest px-4 py-3 font-semibold hover:bg-white transition-colors duration-300 uppercase">JOIN</button>
           </form>
         </div>
       </div>
       <div class="h-[1px] bg-zinc-900 w-full mb-8"></div>
-      <div class="flex flex-col sm:flex-row justify-between items-center text-zinc-600 font-light text-2xs space-y-4 sm:space-y-0">
+      <div
+        class="flex flex-col sm:flex-row justify-between items-center text-zinc-600 font-light text-2xs space-y-4 sm:space-y-0">
         <p>&copy; 2026 Ajoy K Sarkar. All rights reserved.</p>
         <p>Monkey Films Inc.&nbsp;|&nbsp;Studies at CUNY</p>
       </div>
@@ -346,39 +615,40 @@
   </footer>
 
   <script>
-    // Loading Screen
-    (function(){const t=document.getElementById('loader-text'),b=document.getElementById('loader-bar'),p=document.getElementById('loader-percent'),s=document.getElementById('loading-screen');let pr=0;setTimeout(()=>t.classList.add('show'),200);const i=setInterval(()=>{pr+=Math.random()*8+2;if(pr>=100){pr=100;clearInterval(i);b.style.width='100%';p.textContent='100%';setTimeout(()=>s.classList.add('hidden-loader'),500);}b.style.width=pr+'%';p.textContent=Math.floor(pr)+'%';},80);})();
+      // Loading Screen
+      (function () { const t = document.getElementById('loader-text'), b = document.getElementById('loader-bar'), p = document.getElementById('loader-percent'), s = document.getElementById('loading-screen'); let pr = 0; setTimeout(() => t.classList.add('show'), 200); const i = setInterval(() => { pr += Math.random() * 8 + 2; if (pr >= 100) { pr = 100; clearInterval(i); b.style.width = '100%'; p.textContent = '100%'; setTimeout(() => s.classList.add('hidden-loader'), 500); } b.style.width = pr + '%'; p.textContent = Math.floor(pr) + '%'; }, 80); })();
 
     // Scroll Progress
-    window.addEventListener('scroll',()=>{const p=(window.pageYOffset/(document.documentElement.scrollHeight-window.innerHeight))*100;document.getElementById('scroll-progress').style.width=p+'%';document.getElementById('scroll-progress').style.opacity=window.pageYOffset>100?'1':'0';});
+    window.addEventListener('scroll', () => { const p = (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100; document.getElementById('scroll-progress').style.width = p + '%'; document.getElementById('scroll-progress').style.opacity = window.pageYOffset > 100 ? '1' : '0'; });
 
     // Header
-    const header=document.getElementById('main-header');
-    window.addEventListener('scroll',()=>{if(window.scrollY>50){header.classList.remove('bg-transparent','border-transparent');header.classList.add('bg-black/90','backdrop-blur-md','border-bordergray','py-4');}else{header.classList.add('bg-transparent','border-transparent');header.classList.remove('bg-black/90','backdrop-blur-md','border-bordergray','py-4');}});
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => { if (window.scrollY > 50) { header.classList.remove('bg-transparent', 'border-transparent'); header.classList.add('bg-black/90', 'backdrop-blur-md', 'border-bordergray', 'py-4'); } else { header.classList.add('bg-transparent', 'border-transparent'); header.classList.remove('bg-black/90', 'backdrop-blur-md', 'border-bordergray', 'py-4'); } });
 
     // Mobile Menu
-    document.getElementById('mobile-menu-btn').addEventListener('click',()=>{document.getElementById('mobile-menu').classList.toggle('translate-x-full');document.getElementById('bar1').classList.toggle('rotate-45');document.getElementById('bar1').classList.toggle('translate-y-2');document.getElementById('bar2').classList.toggle('opacity-0');document.getElementById('bar3').classList.toggle('-rotate-45');document.getElementById('bar3').classList.toggle('-translate-y-2');});
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.toggle('translate-x-full'); document.getElementById('bar1').classList.toggle('rotate-45'); document.getElementById('bar1').classList.toggle('translate-y-2'); document.getElementById('bar2').classList.toggle('opacity-0'); document.getElementById('bar3').classList.toggle('-rotate-45'); document.getElementById('bar3').classList.toggle('-translate-y-2'); });
 
     // Page Transition
-    document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementById("page-transition");document.querySelectorAll("a").forEach(l=>{const h=l.getAttribute("href");if(h&&(h.endsWith(".html")||h.startsWith("/")||!h.includes("://"))){if(h.startsWith("#")||h.startsWith("mailto:"))return;l.addEventListener("click",e=>{e.preventDefault();t.style.pointerEvents="all";t.style.opacity="1";setTimeout(()=>{window.location.href=h;},600);});}});});
+    document.addEventListener("DOMContentLoaded", () => { const t = document.getElementById("page-transition"); document.querySelectorAll("a").forEach(l => { const h = l.getAttribute("href"); if (h && (h.endsWith(".html") || h.startsWith("/") || !h.includes("://"))) { if (h.startsWith("#") || h.startsWith("mailto:")) return; l.addEventListener("click", e => { e.preventDefault(); t.style.pointerEvents = "all"; t.style.opacity = "1"; setTimeout(() => { window.location.href = h; }, 600); }); } }); });
 
     // Custom Cursor
-    const dot=document.getElementById('cursor-dot'),outline=document.getElementById('cursor-outline');
-    document.addEventListener('mousemove',(e)=>{dot.style.left=`${e.clientX}px`;dot.style.top=`${e.clientY}px`;outline.animate({left:`${e.clientX}px`,top:`${e.clientY}px`},{duration:400,fill:'forwards'});});
-    document.querySelectorAll('a,button,[role="button"],select,input,textarea,.cursor-pointer').forEach(el=>{el.addEventListener('mouseenter',()=>{dot.classList.add('w-[12px]','h-[12px]','bg-white');dot.classList.remove('bg-gold');outline.classList.add('w-[60px]','h-[60px]','border-white','bg-gold/10');outline.classList.remove('border-gold');});el.addEventListener('mouseleave',()=>{dot.classList.remove('w-[12px]','h-[12px]','bg-white');dot.classList.add('bg-gold');outline.classList.remove('w-[60px]','h-[60px]','border-white','bg-gold/10');outline.classList.add('border-gold');});});
+    const dot = document.getElementById('cursor-dot'), outline = document.getElementById('cursor-outline');
+    document.addEventListener('mousemove', (e) => { dot.style.left = `${e.clientX}px`; dot.style.top = `${e.clientY}px`; outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: 'forwards' }); });
+    document.querySelectorAll('a,button,[role="button"],select,input,textarea,.cursor-pointer').forEach(el => { el.addEventListener('mouseenter', () => { dot.classList.add('w-[12px]', 'h-[12px]', 'bg-white'); dot.classList.remove('bg-gold'); outline.classList.add('w-[60px]', 'h-[60px]', 'border-white', 'bg-gold/10'); outline.classList.remove('border-gold'); }); el.addEventListener('mouseleave', () => { dot.classList.remove('w-[12px]', 'h-[12px]', 'bg-white'); dot.classList.add('bg-gold'); outline.classList.remove('w-[60px]', 'h-[60px]', 'border-white', 'bg-gold/10'); outline.classList.add('border-gold'); }); });
 
     // Magnetic Buttons
-    document.querySelectorAll('.magnetic-btn').forEach(btn=>{btn.addEventListener('mousemove',(e)=>{const r=btn.getBoundingClientRect();btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.3}px,${(e.clientY-r.top-r.height/2)*0.3}px)`;});btn.addEventListener('mouseleave',()=>{btn.style.transform='translate(0,0)';btn.style.transition='transform 0.4s ease';});btn.addEventListener('mouseenter',()=>{btn.style.transition='transform 0.15s ease';});});
+    document.querySelectorAll('.magnetic-btn').forEach(btn => { btn.addEventListener('mousemove', (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px,${(e.clientY - r.top - r.height / 2) * 0.3}px)`; }); btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; btn.style.transition = 'transform 0.4s ease'; }); btn.addEventListener('mouseenter', () => { btn.style.transition = 'transform 0.15s ease'; }); });
 
     // Calendar & Form
-    function selectPackage(name){document.getElementById('package-select').value=name;document.getElementById('booking-form').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>document.getElementById('name').focus(),850);}
-    let selectedDateEl=null;
-    function clickDate(d,el){if(selectedDateEl){selectedDateEl.classList.remove('bg-gold','text-black','font-semibold');selectedDateEl.classList.add('text-zinc-400');}el.classList.remove('text-zinc-400');el.classList.add('bg-gold','text-black','font-semibold');selectedDateEl=el;document.getElementById('booking-date').value=`JUNE ${d}, 2026`;}
-    function submitForm(e){e.preventDefault();const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;btn.innerText="Processing...";setTimeout(()=>{btn.innerText="Sent Successfully";document.getElementById('booking-success').classList.remove('hidden');document.getElementById('booking-form').reset();if(selectedDateEl){selectedDateEl.classList.remove('bg-gold','text-black','font-semibold');selectedDateEl.classList.add('text-zinc-400');selectedDateEl=null;}setTimeout(()=>{btn.disabled=false;btn.innerText="Send Booking Request";},3000);},1500);}
+    function selectPackage(name) { document.getElementById('package-select').value = name; document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById('name').focus(), 850); }
+    let selectedDateEl = null;
+    function clickDate(d, el) { if (selectedDateEl) { selectedDateEl.classList.remove('bg-gold', 'text-black', 'font-semibold'); selectedDateEl.classList.add('text-zinc-400'); } el.classList.remove('text-zinc-400'); el.classList.add('bg-gold', 'text-black', 'font-semibold'); selectedDateEl = el; document.getElementById('booking-date').value = `JUNE ${d}, 2026`; }
+    function submitForm(e) { e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true; btn.innerText = "Processing..."; setTimeout(() => { btn.innerText = "Sent Successfully"; document.getElementById('booking-success').classList.remove('hidden'); document.getElementById('booking-form').reset(); if (selectedDateEl) { selectedDateEl.classList.remove('bg-gold', 'text-black', 'font-semibold'); selectedDateEl.classList.add('text-zinc-400'); selectedDateEl = null; } setTimeout(() => { btn.disabled = false; btn.innerText = "Send Booking Request"; }, 3000); }, 1500); }
 
     // Reveal
-    const revealObserver=new IntersectionObserver((entries,obs)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('active');obs.unobserve(entry.target);}});},{threshold:0.1});
-    document.querySelectorAll('.reveal-item').forEach(item=>revealObserver.observe(item));
+    const revealObserver = new IntersectionObserver((entries, obs) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); obs.unobserve(entry.target); } }); }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-item').forEach(item => revealObserver.observe(item));
   </script>
 </body>
+
 </html>

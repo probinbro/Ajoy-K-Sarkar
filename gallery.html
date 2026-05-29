@@ -67,9 +67,15 @@
     }
     #loading-screen.hidden-loader { opacity: 0; visibility: hidden; pointer-events: none; }
     #loading-screen .loader-text {
-      font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 0.4em;
-      color: #D4AF37; opacity: 0; transform: translateY(20px);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 5vw, 2rem);
+      letter-spacing: clamp(0.2em, 2vw, 0.4em);
+      padding-left: clamp(0.2em, 2vw, 0.4em);
+      color: #D4AF37;
+      opacity: 0;
+      transform: translateY(20px);
       transition: opacity 1s ease, transform 1s ease;
+      white-space: nowrap;
     }
     #loading-screen .loader-text.show { opacity: 1; transform: translateY(0); }
     #loading-screen .loader-bar-track { width: 200px; height: 1px; background: rgba(212,175,55,0.15); margin-top: 24px; position: relative; }
